@@ -87,18 +87,25 @@
     transform: scale(1.05);
 }
 
-/* Custom scrollbar for gallery */
-#nn-gallery::-webkit-scrollbar {
+/* Better Scrollbar for all scrollable elements */
+::-webkit-scrollbar {
     width: 8px;
 }
-
-#nn-gallery::-webkit-scrollbar-track {
-    background: #0f1328; /* match card background */
+::-webkit-scrollbar-track {
+    background: rgba(10, 12, 27, 0.5);
+}
+::-webkit-scrollbar-thumb {
+    background: #4a4e69;
+    border-radius: 10px;
+    border: 2px solid rgba(10, 12, 27, 0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #ebdcca;
 }
 
-#nn-gallery::-webkit-scrollbar-thumb {
-    background-color: #ebdcca;
-    border-radius: 4px;
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #4a4e69 rgba(10, 12, 27, 0.5);
 }
 
 /* Responsive Layout Adjustments */

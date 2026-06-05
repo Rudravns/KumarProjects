@@ -15,6 +15,34 @@
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Improved Sidebar & Global Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 12, 27, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4e69;
+            border-radius: 10px;
+            border: 2px solid rgba(10, 12, 27, 0.5);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebdcca;
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #4a4e69 rgba(10, 12, 27, 0.5);
+        }
+
+        @media screen and (min-width: 769px) {
+            #sidebar .mobile-nav {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -141,19 +169,20 @@ build projects faster.
 
 
 <footer id="contact">
+    <p>© 2026 KumarProjects — Built by Rudransh Kumar</p>
+</footer>
 
-<p>© 2026 KumarProjects — Built by Rudransh Kumar</p>
 
 <!-- SIDEBAR -->
 <div id="sidebar">
     <a href="#" class="closebtn">&times;</a>
     <div class="sidebar-content">
-        <h2>Navigation</h2>
-        <a href="index.html">Home</a>
-        <a href="https://rudravns.itch.io/">Itch.io</a>
-        <a href="https://replit.com/@-THE-CODER-">Replit</a>
+        <h2 class="mobile-nav">Navigation</h2>
+        <a href="index.html" class="mobile-nav">Home</a>
+        <a href="https://rudravns.itch.io/" class="mobile-nav">Itch.io</a>
+        <a href="https://replit.com/@-THE-CODER-" class="mobile-nav">Replit</a>
         
-        <hr style="border: 0; border-top: 1px solid #333; margin: 10px 30px;">
+        <hr class="mobile-nav" style="border: 0; border-top: 1px solid #333; margin: 10px 30px;">
         
         <h2>My Projects</h2>
         <a href="neural_network.html#Featured-Project">Neural Network</a>
@@ -163,6 +192,7 @@ build projects faster.
         <a href="heli-run.html">HELI RUN</a>
         <a href="raycaster1.html">Raycaster-Basics</a>
         <a href="minecraft.html">Minecraft</a>
+        <a href="cnn.html">CNN</a>
     </div>
 </div>
 

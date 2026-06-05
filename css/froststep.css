@@ -139,18 +139,25 @@
     border-color: #a0d8f0;
 }
 
-/* Custom scrollbar */
-#froststep-gallery::-webkit-scrollbar {
-    width: 6px;
+/* Better Scrollbar for all scrollable elements */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(10, 12, 27, 0.5);
+}
+::-webkit-scrollbar-thumb {
+    background: #4a4e69;
+    border-radius: 10px;
+    border: 2px solid rgba(10, 12, 27, 0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #a0d8f0;
 }
 
-#froststep-gallery::-webkit-scrollbar-track {
-    background: #0a1018;
-}
-
-#froststep-gallery::-webkit-scrollbar-thumb {
-    background-color: #a0d8f0;
-    border-radius: 4px;
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #4a4e69 rgba(10, 12, 27, 0.5);
 }
 
 /* Sidebar active link styling */

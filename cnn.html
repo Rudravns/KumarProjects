@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Convolutional Neural Network - KumarProjects</title>
+    <link rel="icon" type="image/png" href="images/index/icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Linking ONLY the self-contained CNN stylesheet -->
+    <link rel="stylesheet" href="css/cnn.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Improved Sidebar & Global Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 12, 27, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4e69;
+            border-radius: 10px;
+            border: 2px solid rgba(10, 12, 27, 0.5);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebdcca;
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #4a4e69 rgba(10, 12, 27, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient background particles generated dynamically by cnn.js -->
+    <div id="particles"></div>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <strong>KumarProjects</strong>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle"> Platforms ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="https://github.com/Rudravns" target="_blank">GitHub</a></li>
+                    <li><a href="https://rudravns.itch.io/" target="_blank">Itch</a></li>
+                    <li><a href="https://replit.com/@-THE-CODER-" target="_blank">Replit</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- Clicking this will toggle your sidebar -->
+        <a href="#" class="nav-projects-link">View Projects</a>
+    </nav>
+
+    <section class="content">
+
+        <!-- Title Header -->
+        <div class="card project-title reveal">
+            <h1>Convolutional Neural Network</h1>
+            <p>A modular, framework-free 2D CNN built completely from scratch using <strong>pure Python &
+                    NumPy</strong>.</p>
+
+            <div class="project-links">
+                <a href="https://github.com/Rudravns/Convolutional-Neural-Network" target="_blank">
+                    &lt;/&gt; View Source Code on GitHub
+                </a>
+            </div>
+        </div>
+
+        <!-- Section: About -->
+        <div class="card reveal">
+            <h2>What is this project?</h2>
+            <p>This is a custom-built Convolutional Neural Network (CNN) architecture created without relying on heavy
+                industry frameworks like PyTorch or TensorFlow. Every matrix operation, activation function, and
+                backpropagation gradient is coded mathematically from scratch using standard NumPy operations.</p>
+            <p>The network is paired with an interactive <strong>Pygame Inference Canvas</strong> that processes
+                3-channel RGB data and runs feedforward network passes in real-time to identify objects drawn or dropped
+                onto the screen.</p>
+        </div>
+
+        <!-- Section: Architecture -->
+        <div class="card reveal">
+            <h2>Architecture Features</h2>
+            <ul>
+                <li><strong>Pure NumPy Implementation:</strong> Forward passes, Categorical Cross-Entropy loss, and SGD
+                    optimization calculated manually.</li>
+                <li><strong>Dynamic Structural Math:</strong> Automatically tracks, passes, and flattens variable-sized
+                    multi-channel spatial data (e.g., 32x32 RGB arrays) to fully connected layers.</li>
+                <li><strong>Live PyGame Inference:</strong> An interactive frontend UI that scales, pads, and crops
+                    images, feeding them through the network weights instantly.</li>
+                <li><strong>Binary Checkpointing:</strong> Custom `.pkl` serialization to save and load optimized
+                    training matrices.</li>
+            </ul>
+        </div>
+
+        <!-- Section: Datasets -->
+        <div class="card reveal">
+            <h2>Trained Datasets</h2>
+            <p>The model architecture is highly adaptable and has been successfully structured to interpret multiple
+                complex dataset structures:</p>
+            <ul>
+                <li><strong>EMNIST (Digits):</strong> Trained on grayscale 28x28 handwritten matrix arrays, interpreting
+                    user brush strokes live on a digital canvas.</li>
+                <li><strong>Fruits-360 (RGB):</strong> Upgraded to process full color 3-channel 32x32 images. The
+                    pipeline automatically applies letterboxing, transparency-to-white conversions, and bounding-box
+                    cropping to properly ingest real-world `.png` and `.jpg` photos.</li>
+            </ul>
+        </div>
+
+        <!-- Section: Dynamic Configuration -->
+        <div class="card reveal">
+            <h2>Dynamic Configuration Engine</h2>
+            <p>The entire network structure is dynamically generated via Python dictionaries, mimicking the behavior of
+                high-level API wrappers like Keras:</p>
+
+            <div class="terminal-block">
+                <span class="keyword">config</span> = {
+                <span class="comment"># RGB Channels, Height, Width</span>
+                "input_shape": (3, 32, 32),
+                "output_size": 10,
+
+                <span class="comment"># Dynamic Multi-channel Convolutions</span>
+                "conv_layers": [
+                {"filters": 8, "kernel_size": 3},
+                {"filters": 16, "kernel_size": 3}
+                ],
+
+                "pool_size": 2,
+                "fc_hidden": (128, 80, 40),
+                "epochs": 5,
+                "learning_rate": 0.005
+                }
+
+                <span class="keyword">model</span> = CNN(config)
+                <span class="keyword">model</span>.load_weights("fruit_cnn_weights.pkl")
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Side Gallery Panel -->
+    <div id="project-gallery">
+        <h2>Inference Tests</h2>
+        <img src="images/apple.jpg" alt="Apple JPEG Test - 78.48% Confidence">
+        <img src="images/banana.png" alt="Banana PNG Test - 99.30% Confidence">
+        <img src="images/kivi.jpg" alt="Kiwi JPEG Real World Test">
+        <img src="images/r_242_100.jpg" alt="Fruits-360 Dataset Sample">
+    </div>
+
+    <!-- Navigation Sidebar Drawer -->
+    <div id="sidebar">
+        <a href="#" class="closebtn">&times;</a>
+        <div class="sidebar-content">
+            <h2>My Projects</h2>
+            <a href="neural_network.html#Featured-Project">Neural Network</a>
+            <a href="chess.html#Featured-Project">Chess</a>
+            <a href="froststep.html#Featured-Project">Froststep</a>
+            <a href="ballout.html">Ballout</a>
+            <a href="heli-run.html">HELI RUN</a>
+            <a href="raycaster1.html">Raycaster-Basics</a>
+            <a href="minecraft.html">Minecraft</a>
+            <a href="cnn.html" class="active-project">CNN</a>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>© 2026 KumarProjects — Built by Rudransh Kumar</p>
+    </footer>
+
+    <!-- Dedicated custom JS handler -->
+    <script src="js/cnn.js"></script>
+</body>
+
+</html>

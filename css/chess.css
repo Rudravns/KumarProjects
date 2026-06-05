@@ -81,18 +81,25 @@
     box-shadow: 0 10px 25px rgba(0,0,0,0.4);
 }
 
-/* Custom Scrollbar for Gallery */
-#chess-gallery::-webkit-scrollbar {
+/* Better Scrollbar for all scrollable elements */
+::-webkit-scrollbar {
     width: 8px;
 }
-
-#chess-gallery::-webkit-scrollbar-track {
-    background: #0f1328; /* Match card background */
+::-webkit-scrollbar-track {
+    background: rgba(10, 12, 27, 0.5);
+}
+::-webkit-scrollbar-thumb {
+    background: #4a4e69;
+    border-radius: 10px;
+    border: 2px solid rgba(10, 12, 27, 0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #ebdcca;
 }
 
-#chess-gallery::-webkit-scrollbar-thumb {
-    background-color: #ebdcca;
-    border-radius: 4px;
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #4a4e69 rgba(10, 12, 27, 0.5);
 }
 
 /* Responsive Layout Adjustments */
