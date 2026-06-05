@@ -480,6 +480,10 @@ footer {
         padding: 15px 20px;
     }
 
+    .nav-links {
+        display: none;
+    }
+
     .project-title h1 {
         font-size: 2.2em;
     }

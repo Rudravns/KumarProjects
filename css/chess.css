@@ -1,7 +1,29 @@
 /* Chess-specific card enhancements */
 .card {
+    background-color: rgba(22, 27, 34, 0.45);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
     border-left: 4px solid #ebdcca;
     padding: 30px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(235, 220, 202, 0.06), transparent 40%);
+    z-index: 1; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+
+.card:hover::before { opacity: 1; }
+
+.card > * {
+    position: relative;
+    z-index: 2;
 }
 
 /* Chess project list styles (if needed later) */
@@ -57,15 +79,19 @@
     position: fixed;
     top: 100px; /* below navbar */
     right: 40px;
-    width: 380px; /* bigger images*/
-
+    width: 320px;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
     gap: 20px;
     max-height: calc(100vh - 140px); /* Allow scrolling */
     overflow-y: auto; /* Show scrollbar if content overflows */
-    padding-right: 10px; /* Space for the scrollbar */
+    padding: 20px;
+    background: rgba(10, 12, 16, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(235, 220, 202, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    z-index: 90;
 }
 
 #chess-gallery h2 {
@@ -78,7 +104,22 @@
 #chess-gallery img {
     width: 100%;
     border-radius: 8px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border 0.3s ease;
+    border: 1px solid transparent;
+}
+
+#chess-gallery img:hover {
+    transform: scale(1.05);
+    border-color: #ebdcca;
+}
+
+/* Sidebar active navigation tab */
+.active-project {
+    color: #fff !important;
+    text-shadow: 0 0 10px #ebdcca;
+    border-left: 3px solid #ebdcca;
+    padding-left: 15px !important;
 }
 
 /* Better Scrollbar for all scrollable elements */

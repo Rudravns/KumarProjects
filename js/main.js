@@ -91,33 +91,23 @@ const openSidebarBtn = document.querySelector(".nav-projects-link");
 const closeSidebarBtn = document.querySelector(".closebtn");
 
 if (openSidebarBtn && sidebar && closeSidebarBtn) {
-    let closeTimeout;
-
-    const open = () => {
-        clearTimeout(closeTimeout); // Cancel any pending close actions
+    openSidebarBtn.addEventListener("click", (e) => {
+        e.preventDefault();
         sidebar.classList.add("active");
-    };
-
-    const close = () => {
-        sidebar.classList.remove("active");
-
-    };
-
-    const startCloseTimer = () => {
-        // Set a timer to close the sidebar, giving the user time to move their mouse
-        closeTimeout = setTimeout(close, 300);
-    };
-
-    openSidebarBtn.addEventListener("mouseenter", open);
-    sidebar.addEventListener("mouseenter", open); // Also keep open if mouse enters sidebar
-
-    openSidebarBtn.addEventListener("mouseleave", startCloseTimer);
-    sidebar.addEventListener("mouseleave", startCloseTimer);
+    });
 
     closeSidebarBtn.addEventListener("click", (e) => {
         e.preventDefault();
-        clearTimeout(closeTimeout); // Immediately close on click
-        close();
+        sidebar.classList.remove("active");
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+        if (sidebar.classList.contains("active") && 
+            !sidebar.contains(e.target) && 
+            !openSidebarBtn.contains(e.target)) {
+            sidebar.classList.remove("active");
+        }
     });
 }
 
