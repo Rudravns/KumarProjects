@@ -1,65 +1,32 @@
-# KumarProjects Portfolio
+# KumarProjects
 
-Welcome to the source code for **KumarProjects**, my personal portfolio website designed to showcase my software engineering projects, game development work, and machine learning experiments.
+A static, multi-page React starter built with Vite. Each page has its own HTML file and React entry point; no client-side router or server-side rendering is required.
 
-## 📖 About
+## Requirements
 
-This website is a custom-built platform featuring a modern dark-themed UI, smooth scroll animations, and interactive elements. It serves as a central hub for detailed documentation, screenshots, and download links for my various projects.
+- Node.js 20.19+ or 22.12+
+- npm
 
-## 🚀 Featured Projects
+## Development
 
-The portfolio currently details the following major projects:
-
-### ♟️ [Chess Project](chess.html)
-A hybrid Chess engine and game interface.
-*   **Core:** Python (Frontend) + C# (Backend Logic).
-*   **Key Features:**
-    *   Full legal move validation and Checkmate/Stalemate detection.
-    *   FEN (Forsyth–Edwards Notation) string loading and saving.
-    *   PGN (Portable Game Notation) support.
-    *   Custom UI with backtracking and promotion support.
-
-### 🧠 [Neural Network Basics](neural_network.html)
-A handwritten digit recognition system built from scratch.
-*   **Core:** Python + NumPy + Pygame.
-*   **Key Features:**
-    *   Multi-layer perceptron implemented without high-level ML libraries.
-    *   Interactive Pygame interface for drawing digits (0-9).
-    *   Model training on the MNIST dataset with JSON persistence.
-
-## 🛠️ Website Tech Stack
-
-*   **HTML5:** Semantic structure for project pages.
-*   **CSS3:**
-    *   **Modular Design:** Separated into `components.css` (Global), `style.css` (Home), and project-specific files (`chess.css`, `neural_network.css`).
-    *   **Animations:** Keyframe animations for fade-ups (`.reveal`), particle floating, and scroll-triggered scaling effects.
-    *   **Typography:** Uses 'Playfair Display' for headers and 'Iosevka Charon Mono' for technical text.
-*   **JavaScript:**
-    *   `IntersectionObserver` API for performance-friendly scroll reveal effects.
-    *   Custom dynamic particle background generator.
-    *   Responsive Sidebar navigation logic.
-
-## 📂 Project Structure
-
-```text
-KumarProjects/
-├── css/
-│   ├── components.css     # Global styles (Navbar, Footer, Cards, Animations)
-│   ├── chess.css          # Styles specific to the Chess page layout
-│   ├── neural_network.css # Styles specific to the NN page layout
-│   └── style.css          # Homepage specific styles
-├── images/                # Project screenshots and icons
-├── js/
-│   └── main.js            # UI logic, Scroll Observer, and Particles
-├── chess.html             # Chess project documentation
-├── neural_network.html    # Neural Network project documentation
-└── index.html             # Landing page
+```sh
+npm install
+npm run dev
 ```
 
-## 🔗 Connect
+## Build and preview
 
-*   **Itch.io:** rudravns
-*   **Replit:** @-THE-CODER-
+```sh
+npm run build
+npm run preview
+```
 
----
-*Built by Rudransh Kumar © 2026*
+The production-ready static site is written to `dist/`. Deploy that folder to any static host.
+
+## Adding a page
+
+1. Add an HTML file at the project root and point its module script to a React entry in `src/`.
+2. Register the HTML file in `build.rollupOptions.input` in `vite.config.js`.
+3. Link between pages with normal relative HTML links.
+
+The starter includes `index.html` and `about.html` as examples.
