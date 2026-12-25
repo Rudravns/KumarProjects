@@ -74,6 +74,7 @@ function SiteLayout({ currentPage, children }) {
             <a href="https://itch.io/profile/rudravns" target="_blank" rel="noopener noreferrer">Itch.io</a>
             <a href="https://discord.com/users/1330721360493674550" target="_blank" rel="noopener noreferrer">Discord</a>
             <a href="https://scratch.mit.edu/users/Darkgamerz10/" target="_blank" rel="noopener noreferrer">Scratch</a>
+            <a href="https://code211.net" target="_blank" rel="noopener noreferrer" className="nav-link nav-link-external"> Code211 ↗ </a>
           </nav>
           <ThemeToggle />
         </div>

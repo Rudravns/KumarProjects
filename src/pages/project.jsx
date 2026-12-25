@@ -80,6 +80,16 @@ export function ProjectDetailPage() {
                             View on Itch.io
                         </a>
                     )}
+                    {project.projectUrl && (
+                        <a
+                            className="button"
+                            href={project.projectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View the website
+                        </a>
+                    )}
                 </div>
             </article>
         </SiteLayout>

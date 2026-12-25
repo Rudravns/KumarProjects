@@ -6,6 +6,7 @@ import chessImg from "../assets/projects/chess.jpg";
 import cnnImg from "../assets/projects/CNN.webp";
 import jdecodeImg from "../assets/projects/JDecode.png";
 import pathfindingImg from "../assets/projects/PATHFINDING.png";
+import code211_img from "../assets/projects/code211.png"
 
 // Default slide data: each object represents one project in the carousel
 const PROJECTS = [
@@ -26,6 +27,12 @@ const PROJECTS = [
         name: "JDecode",
         image: jdecodeImg,
         note: "Lightweight Java library for simple JSON parsing and data saving.",
+    },
+    {
+        id: "code211",
+        name: "Code211 Website",
+        image: code211_img,
+        note: "Event website built for the Code211 hackathon at code211.net."
     },
     {
         id: "pathfinding",
