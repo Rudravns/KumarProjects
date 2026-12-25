@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import SiteLayout from "../SiteLayout.jsx";
+import FullscreenImage from "../components/FullscreenImage.jsx";
+import ProjectGalleryCarousel from "../components/ProjectGalleryCarousel.jsx";
 import { PROJECTS } from "../data/projects.js";
 
 export function ProjectDetailPage() {
@@ -32,17 +34,24 @@ export function ProjectDetailPage() {
                     ← Back to Projects
                 </a>
 
-                <p className="eyebrow" style={{ marginTop: "1.5rem" }}>
-                    {project.category} · {project.language} · {project.date}
-                </p>
-                <h1>{project.title}</h1>
-                <p className="intro">{project.description}</p>
-
-                <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    className="project-detail-img"
-                />
+                <div className="project-detail-overview">
+                    <div className="project-detail-copy">
+                        <p className="eyebrow project-detail-meta">
+                            {project.category.join(" · ")} · {project.language} · {project.date}
+                        </p>
+                        <h1>{project.title}</h1>
+                        <p className="intro project-detail-description">{project.description}</p>
+                    </div>
+                    {project.gallery?.length > 0 ? (
+                        <ProjectGalleryCarousel gallery={project.gallery} projectTitle={project.title} />
+                    ) : (
+                        <FullscreenImage
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            className="project-detail-img"
+                        />
+                    )}
+                </div>
 
                 <h2>Highlights</h2>
                 <ul className="project-highlights">
@@ -50,15 +59,28 @@ export function ProjectDetailPage() {
                         <li key={item}>{item}</li>
                     ))}
                 </ul>
-
-                <a
-                    className="button"
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    View on GitHub
-                </a>
+                <div className="project-detail-links">
+                    {project.github && (
+                        <a
+                            className="button"
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View on GitHub
+                        </a>
+                    )}
+                    {project.itch && (
+                        <a
+                            className="button"
+                            href={project.itch}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View on Itch.io
+                        </a>
+                    )}
+                </div>
             </article>
         </SiteLayout>
     );
