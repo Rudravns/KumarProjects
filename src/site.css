@@ -64,15 +64,23 @@ a {
 }
 
 .brand {
-  color: #ffffff;
-  font-size: 1.1rem;
-  font-weight: 750;
-  text-decoration: none;
-  transition: color 180ms ease;
+  display: block;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 auto;
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 
 .brand:hover {
-  color: #60a5fa;
+  opacity: 0.82;
+  transform: scale(1.04);
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 nav {
@@ -116,12 +124,14 @@ main {
 .featured_projects-section {
   grid-column: 1/-1;
   width: 100%;
+  min-width: 0;
   max-width: none;
 }
 
 .timeline-section {
   grid-column: 1 / -1;
   width: 100%;
+  min-width: 0;
   max-width: none;
 }
 
@@ -262,26 +272,29 @@ code {
 
 .project-slides {
   display: grid;
+  min-width: 0;
   grid-template-columns: minmax(0, 1fr);
 }
 
-.project-card {
+.featured_projects-section .project-card {
   display: grid;
   min-width: 0;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 1.25rem;
-  padding: 1rem;
+  gap: 1rem;
+  padding: 0.75rem;
   border: 1px solid #262936;
   border-radius: 10px;
   background: #0a0a0f;
   animation: projectSlideIn 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.carousel-image-projects {
+.featured_projects-section .carousel-image-projects {
   display: block;
   width: 100%;
-  height: clamp(180px, 25vw, 280px);
+  min-width: 0;
+  max-width: 100%;
+  height: 180px;
   object-fit: cover;
   border-radius: 10px;
   background: #171a24;
@@ -351,7 +364,7 @@ code {
 
 @media (max-width: 860px) {
   main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     align-content: start;
   }
@@ -396,13 +409,13 @@ code {
     padding: 0.75rem;
   }
 
-  .project-card {
+  .featured_projects-section .project-card {
     grid-template-columns: 1fr;
     padding: 0.5rem;
   }
 
-  .carousel-image-projects {
-    height: 180px;
+  .featured_projects-section .carousel-image-projects {
+    height: 140px;
   }
 
   .project-caption h3 {
@@ -572,4 +585,123 @@ code {
   font-size: 0.9rem;
   color: #a1a8b8;
   line-height: 1.55;
+}
+
+.projects-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  grid-column: 1 / -1;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #262936;
+  background: #10121a;
+  color: #a1a8b8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.filter-btn:hover {
+  border-color: #3b82f6;
+  color: #f3f4f6;
+}
+
+.filter-btn.is-active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: #10121a;
+  border: 1px solid #262936;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card:hover {
+  border-color: #3b82f6;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.project-card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid #262936;
+}
+
+.project-card-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.project-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #60a5fa;
+}
+
+.project-card-body h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.project-card-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #a1a8b8;
+  line-height: 1.5;
+}
+
+.project-detail {
+  grid-column: 1 / -1;
+  max-width: 780px;
+}
+
+.project-detail-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #262936;
+  margin: 1.5rem 0;
+}
+
+.project-highlights {
+  margin: 0.75rem 0 2rem;
+  padding-left: 1.25rem;
+  color: #d1d5db;
+  line-height: 1.7;
 }

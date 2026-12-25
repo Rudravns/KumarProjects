@@ -14,7 +14,7 @@ export function HomePage() {
         <p className="intro">
           Explore the journey of all the fun and passionate projects created by Rudransh
         </p>
-        <a className="button" href="/about">Explore the about page</a>
+        <a className="button" href="/projects">View all Projects</a>
       </section>
 
       <LanguageCarousel />
