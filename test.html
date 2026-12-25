@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f8fafc;
+            padding: 2rem;
+        }
+
+        .h-timeline {
+            display: flex;
+            overflow-x: auto;
+            list-style: none;
+            padding: 2rem 1rem;
+            margin: 0 auto;
+            max-width: 1000px;
+            gap: 0;
+        }
+
+        .h-timeline-item {
+            position: relative;
+            flex: 0 0 260px;
+            /* Fixed width per card so it scrolls horizontally */
+            padding-top: 2rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Horizontal connecting line */
+        .h-timeline-item::before {
+            content: "";
+            position: absolute;
+            top: 7px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #cbd5e1;
+        }
+
+        /* Stop the line at the last item */
+        .h-timeline-item:last-child::before {
+            right: auto;
+            width: 14px;
+        }
+
+        /* Circular marker on the line */
+        .h-timeline-item::after {
+            content: "";
+            position: absolute;
+            top: 1px;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+
+        .h-card {
+            background: #ffffff;
+            padding: 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .h-date {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 0.25rem;
+        }
+
+        .h-title {
+            margin: 0 0 0.5rem;
+            font-size: 1.1rem;
+            color: #0f172a;
+        }
+
+        .h-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <ul class="h-timeline">
+        <li class="h-timeline-item">
+            <div class="h-card">
+                <time class="h-date" datetime="2024-01">Jan 2024</time>
+                <h3 class="h-title">Phase 1: Research</h3>
+                <p class="h-desc">Conducted user interviews and mapped out technical requirements.</p>
+            </div>
+        </li>
+        <li class="h-timeline-item">
+            <div class="h-card">
+                <time class="h-date" datetime="2024-04">Apr 2024</time>
+                <h3 class="h-title">Phase 2: Prototype</h3>
+                <p class="h-desc">Built interactive wireframes and tested core navigation flows.</p>
+            </div>
+        </li>
+        <li class="h-timeline-item">
+            <div class="h-card">
+                <time class="h-date" datetime="2024-08">Aug 2024</time>
+                <h3 class="h-title">Phase 3: Beta</h3>
+                <p class="h-desc">Released early access build and resolved key performance bottlenecks.</p>
+            </div>
+        </li>
+        <li class="h-timeline-item">
+            <div class="h-card">
+                <time class="h-date" datetime="2025-01">Jan 2025</time>
+                <h3 class="h-title">Phase 4: Launch</h3>
+                <p class="h-desc">Deployed production release with full documentation and support.</p>
+            </div>
+        </li>
+    </ul>
+
+</body>
+
+</html>

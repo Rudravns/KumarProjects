@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import SiteLayout from './SiteLayout.jsx'
+import SiteLayout from '../SiteLayout.jsx'
 
 export function AboutPage() {
   return (
