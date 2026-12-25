@@ -5,7 +5,7 @@ const EVENTS = [
         id: 1,
         date: 'Aug 2022',
         title: 'Introduced to Coding',
-        desc: 'My parents introduced me to programming through C++.',
+        desc: "My dad introduced me to programming through C++. He's also the reason why I am here and love coding.",
     },
     {
         id: 2,
@@ -53,7 +53,7 @@ const EVENTS = [
         id: 9,
         date: 'Feb 2025',
         title: 'Coding Partners Reunited',
-        desc: 'Reconnected with my junior high friend and started collaborating on Pygame projects again.',
+        desc: 'Reconnected with my junior high school friend and started collaborating on Pygame projects again.',
     },
     {
         id: 10,
