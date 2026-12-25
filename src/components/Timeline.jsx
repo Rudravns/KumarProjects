@@ -157,7 +157,8 @@ export default function HorizontalTimeline({ events = EVENTS }) {
     const listRef = useRef(null);
 
     const scrollByAmount = (offset) => {
-        listRef.current?.scrollBy({ left: offset, behavior: 'smooth' });
+        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        listRef.current?.scrollBy({ left: offset, behavior: reduceMotion ? 'auto' : 'smooth' });
     };
 
     return (

@@ -43,7 +43,9 @@ export function ProjectCarousel({ items = PROJECTS }) {
     useEffect(() => {
         if (itemCount < 2) return undefined;
 
+        const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
         const timer = window.setInterval(() => {
+            if (document.hidden || motionQuery?.matches) return;
             setIndex((currentIndex) => (currentIndex + 1) % itemCount);
         }, 5000);
 

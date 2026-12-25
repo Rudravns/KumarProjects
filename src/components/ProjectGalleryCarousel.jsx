@@ -9,7 +9,9 @@ function ProjectGalleryCarousel({ gallery, projectTitle }) {
     useEffect(() => {
         if (imageCount < 2 || isFullscreen) return undefined;
 
+        const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
         const timer = window.setInterval(() => {
+            if (document.hidden || motionQuery?.matches) return;
             setIndex((currentIndex) => (currentIndex + 1) % imageCount);
         }, 5000);
 
