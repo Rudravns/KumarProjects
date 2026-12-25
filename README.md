@@ -1,32 +1,44 @@
 # KumarProjects
 
-A static, multi-page React starter built with Vite. Each page has its own HTML file and React entry point; no client-side router or server-side rendering is required.
+**KumarProjects** is a personal computer science portfolio showcasing software projects, experiments, and development milestones by Rudransh Kumar.
 
-## Requirements
+The website serves as a central place to explore projects across different areas of computer science, including artificial intelligence, machine learning, game development, algorithms, and software engineering.
 
-- Node.js 20.19+ or 22.12+
-- npm
+**Website:** [kumarprojects.rudravns2010.workers.dev](https://kumarprojects.rudravns2010.workers.dev/)
+
+## Features
+
+- **Project Showcase:** Explore a collection of software projects with detailed descriptions, technologies, and development information.
+- **Project Details:** Dedicated pages featuring technical highlights, screenshots, and links to source repositories.
+- **Search & Filtering:** Find projects by title, description, status, and category.
+- **Development Timeline:** Follow the progression of projects and milestones over time.
+- **Technology Showcase:** Explore programming languages, frameworks, and tools used across projects.
+- **Dark Mode:** Switch between light and dark themes.
+- **Responsive Design:** Interfaces designed to adapt to different screen sizes.
+
+## Technologies
+
+- React
+- JavaScript
+- Vite
+- HTML5
+- CSS3
+
+## Explore
+
+- [Website](https://kumarprojects.rudravns2010.workers.dev/)
+- [GitHub](https://github.com/Rudravns)
+- [Itch.io](https://itch.io/profile/rudravns)
+- [Code211](https://code211.net/)
 
 ## Development
 
-```sh
-npm install
-npm run dev
-```
+Interested in running the website locally or contributing to its development?
 
-## Build and preview
+See [DEVELOPMENT.md](DEVELOPMENT.md) for installation instructions, development commands, project structure, and deployment information.
 
-```sh
-npm run build
-npm run preview
-```
+## License
 
-The production-ready static site is written to `dist/`. Deploy that folder to any static host.
+This project is licensed under the [MIT License](LICENSE).
 
-## Adding a page
-
-1. Add an HTML file at the project root and point its module script to a React entry in `src/`.
-2. Register the HTML file in `build.rollupOptions.input` in `vite.config.js`.
-3. Link between pages with normal relative HTML links.
-
-The starter includes `index.html` and `about.html` as examples.
+Copyright (c) 2026 Rudransh Kumar.

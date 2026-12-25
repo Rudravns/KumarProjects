@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import SiteLayout from "../SiteLayout.jsx";
 import FullscreenImage from "../components/FullscreenImage.jsx";
 import ProjectGalleryCarousel from "../components/ProjectGalleryCarousel.jsx";
-import { PROJECTS } from "../data/projects.js";
+import { PROJECTS } from "../data/projects/index.js";
 
 export function ProjectDetailPage() {
     const params = new URLSearchParams(window.location.search);

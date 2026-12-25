@@ -1,7 +1,7 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import SiteLayout from "../SiteLayout.jsx";
-import { CATEGORIES, PROJECTS } from "../data/projects.js";
+import { CATEGORIES, PROJECTS } from "../data/projects/index.js";
 
 export function ProjectsPage() {
     const [activeStatus, setActiveStatus] = useState("All");
